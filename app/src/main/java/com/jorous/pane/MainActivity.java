@@ -41,7 +41,7 @@ public class MainActivity extends Activity {
       + "document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a');"
       + "if(m(a)){e.preventDefault();__h2a(a.href,a.download)}},true)})()";
 
-    private static final boolean FULLSCREEN = true;
+    private static final boolean FULLSCREEN = false;
 
     // Hides the status and navigation bars; a swipe from the edge shows them briefly.
     private void immersive() {
@@ -77,7 +77,7 @@ public class MainActivity extends Activity {
     protected void onCreate(Bundle state) {
         setTheme(R.style.AppTheme);
         super.onCreate(state);
-        getWindow().setFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN, WindowManager.LayoutParams.FLAG_FULLSCREEN);
+        getWindow().setStatusBarColor(Color.parseColor("#000000"));
         
         web = new WebView(this);
         WebSettings s = web.getSettings();
