@@ -153,6 +153,14 @@
 
       <!-- Settings popover trigger -->
       <div class="relative">
+        <button id="menuBtn" type="button" title="More options" aria-label="More options" aria-expanded="false" aria-controls="menuPopover" class="inline-flex items-center justify-center w-8 h-8 rounded-lg text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-colors">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <circle cx="5" cy="12" r="1.6" />
+            <circle cx="12" cy="12" r="1.6" />
+            <circle cx="19" cy="12" r="1.6" />
+          </svg>
+        </button>
+
         <div id="menuPopover" class="hidden absolute right-0 top-10 w-60 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-lg shadow-zinc-900/10 dark:shadow-black/40 p-1.5 z-30">
           <label class="flex items-center justify-between gap-3 px-2.5 py-2 rounded-lg text-xs text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 cursor-pointer select-none">
             <span>Auto-run while typing</span>
@@ -433,6 +441,7 @@
   <div id="toast" role="status" aria-live="polite" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] px-3.5 py-2 rounded-full bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 text-xs font-medium shadow-lg pointer-events-none transition-opacity duration-200 whitespace-nowrap"></div>
 
   <script>
+    (() => {
       // Files above 512 KB bypass the DOM <textarea> and stream straight through the preview engine
       const EDITOR_TEXT_LIMIT = 512 * 1024;
       const TITLE_SNIFF_BYTES = 64 * 1024;
@@ -663,6 +672,19 @@
       }
 
       function buildSandboxAttr() {
+        const tokens = [
+          'allow-scripts',
+          'allow-forms',
+          'allow-modals',
+          'allow-popups',
+          'allow-popups-to-escape-sandbox',
+          'allow-downloads',
+          'allow-pointer-lock'
+        ];
+        if (!state.strictSandbox) tokens.push('allow-same-origin');
+        return tokens.join(' ');
+      }
+
       function createPreviewIframe() {
         const iframe = document.createElement('iframe');
         iframe.className = 'w-full h-full border-0 bg-white block';
@@ -843,6 +865,37 @@
           renderInline(typedBlob, startTime, myRenderId);
         } else {
           renderBlob(typedBlob, startTime, myRenderId);
+        }
+      }
+
+      // Load a File object with zero-copy Blob handling for large files
+      async function ingestFile(file) {
+        if (!file) return;
+        state.blob = file;
+        state.fileName = file.name || 'document.html';
+
+        const sniffed = await sniffTitle(file);
+        state.docTitle = sniffed || state.fileName;
+        els.docTitle.textContent = state.docTitle;
+
+        if (file.size > EDITOR_TEXT_LIMIT) {
+          els.codeInput.value = '';
+          setLargeMode(true);
+          showToast(`Loaded ${state.fileName} (${formatBytes(file.size)})`);
+        } else {
+          try {
+            const text = await file.text();
+            els.codeInput.value = text;
+            setLargeMode(false);
+          } catch (_) {
+            els.codeInput.value = '';
+            setLargeMode(true);
+          }
+        }
+
+        renderPreview();
+        if (window.innerWidth < 768) {
+          setMobileTab('preview');
         }
       }
 
