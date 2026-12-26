@@ -92,27 +92,27 @@
 <body class="h-[100dvh] flex flex-col overflow-hidden bg-zinc-50 text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100 font-sans antialiased selection:bg-zinc-900 selection:text-white dark:selection:bg-zinc-100 dark:selection:text-zinc-900">
 
   <!-- Top bar -->
-  <header id="appHeader" class="h-12 shrink-0 flex items-center justify-between gap-2 px-3 sm:px-4 border-b border-zinc-200/90 dark:border-zinc-800/90 bg-white dark:bg-zinc-950 z-20">
+  <header id="appHeader" class="h-12 shrink-0 flex items-center justify-between gap-1.5 sm:gap-2 px-2.5 sm:px-4 border-b border-zinc-200/90 dark:border-zinc-800/90 bg-white dark:bg-zinc-950 z-20">
     <!-- Left: Brand + Import -->
-    <div class="flex items-center gap-2 sm:gap-3 min-w-0">
+    <div class="flex items-center gap-1.5 sm:gap-3 shrink-0">
       <div class="flex items-center gap-2 shrink-0 select-none">
         <svg class="w-5 h-5 text-zinc-900 dark:text-zinc-100" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <rect x="3" y="4" width="18" height="16" rx="3" />
           <line x1="9.5" y1="4" x2="9.5" y2="20" />
         </svg>
-        <span class="text-sm font-semibold tracking-tight">Pane</span>
+        <span class="hidden sm:inline text-sm font-semibold tracking-tight">Pane</span>
       </div>
 
       <span class="hidden sm:block h-4 w-px bg-zinc-200 dark:bg-zinc-800"></span>
 
       <input id="filePicker" type="file" accept=".html,.htm,.xhtml,.svg,text/html" class="hidden" />
-      <button id="importBtn" type="button" class="inline-flex items-center gap-1.5 h-8 px-2.5 rounded-lg text-xs font-medium text-zinc-700 dark:text-zinc-200 bg-zinc-100 hover:bg-zinc-200/80 dark:bg-zinc-900 dark:hover:bg-zinc-800 border border-zinc-200/80 dark:border-zinc-800 transition-colors whitespace-nowrap">
+      <button id="importBtn" type="button" title="Import HTML file" aria-label="Import HTML file" class="inline-flex items-center justify-center gap-1.5 h-8 w-8 sm:w-auto px-0 sm:px-2.5 rounded-lg text-xs font-medium text-zinc-700 dark:text-zinc-200 bg-zinc-100 hover:bg-zinc-200/80 dark:bg-zinc-900 dark:hover:bg-zinc-800 border border-zinc-200/80 dark:border-zinc-800 transition-colors whitespace-nowrap shrink-0">
         <svg class="w-3.5 h-3.5 opacity-80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
           <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
           <polyline points="17 8 12 3 7 8" />
           <line x1="12" y1="3" x2="12" y2="15" />
         </svg>
-        <span>Import</span>
+        <span class="hidden sm:inline">Import</span>
       </button>
 
       <button id="sampleBtn" type="button" class="hidden sm:inline-flex items-center h-8 px-2.5 rounded-lg text-xs font-medium text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-colors whitespace-nowrap">
@@ -153,15 +153,7 @@
 
       <!-- Settings popover trigger -->
       <div class="relative">
-        <button id="menuBtn" type="button" title="More options" aria-expanded="false" class="inline-flex items-center justify-center w-8 h-8 rounded-lg text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-colors">
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="1" />
-            <circle cx="19" cy="12" r="1" />
-            <circle cx="5" cy="12" r="1" />
-          </svg>
-        </button>
-
-        <div id="menuPopover" class="hidden absolute right-0 top-10 w-56 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-lg shadow-zinc-900/10 dark:shadow-black/40 p-1.5 z-30">
+        <div id="menuPopover" class="hidden absolute right-0 top-10 w-60 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-lg shadow-zinc-900/10 dark:shadow-black/40 p-1.5 z-30">
           <label class="flex items-center justify-between gap-3 px-2.5 py-2 rounded-lg text-xs text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 cursor-pointer select-none">
             <span>Auto-run while typing</span>
             <input id="autoRunCheck" type="checkbox" checked class="accent-zinc-900 dark:accent-zinc-100 w-3.5 h-3.5 rounded" />
@@ -173,6 +165,14 @@
           <label class="flex items-center justify-between gap-3 px-2.5 py-2 rounded-lg text-xs text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 cursor-pointer select-none" title="Blocks localStorage and same-origin access for untrusted files">
             <span>Strict sandbox</span>
             <input id="strictSandboxCheck" type="checkbox" class="accent-zinc-900 dark:accent-zinc-100 w-3.5 h-3.5 rounded" />
+          </label>
+          <label class="flex items-center justify-between gap-2 px-2.5 py-2 rounded-lg text-xs text-zinc-700 dark:text-zinc-300 select-none" title="Inline mode avoids blob: URLs that Android WebView APK wrappers often block">
+            <span>Engine</span>
+            <select id="renderModeSelect" class="h-6 px-1.5 rounded-md text-[11px] bg-zinc-100 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-zinc-800 dark:text-zinc-200 outline-none">
+              <option value="auto">Auto</option>
+              <option value="inline">Inline (APK)</option>
+              <option value="blob">Blob URL</option>
+            </select>
           </label>
 
           <div class="my-1 h-px bg-zinc-200/80 dark:bg-zinc-800"></div>
@@ -433,12 +433,12 @@
   <div id="toast" role="status" aria-live="polite" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] px-3.5 py-2 rounded-full bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 text-xs font-medium shadow-lg pointer-events-none transition-opacity duration-200 whitespace-nowrap"></div>
 
   <script>
-    (() => {
-      'use strict';
-
-      // Files above 512 KB bypass the DOM <textarea> and stream straight through a Blob URL
+      // Files above 512 KB bypass the DOM <textarea> and stream straight through the preview engine
       const EDITOR_TEXT_LIMIT = 512 * 1024;
       const TITLE_SNIFF_BYTES = 64 * 1024;
+      // In WebView inline mode, write files <= 4 MB in one pass and stream larger files in 1 MB UTF-8-safe chunks
+      const INLINE_STREAM_THRESHOLD = 4 * 1024 * 1024;
+      const INLINE_CHUNK_BYTES = 1024 * 1024;
       const EXIT_BTN_SIZE = 44;
       const EXIT_BTN_MARGIN = 16;
       const DRAG_CLICK_THRESHOLD = 6;
@@ -491,6 +491,7 @@
         autoRunCheck: $('autoRunCheck'),
         wrapCheck: $('wrapCheck'),
         strictSandboxCheck: $('strictSandboxCheck'),
+        renderModeSelect: $('renderModeSelect'),
         runBtn: $('runBtn'),
         reloadBtn: $('reloadBtn'),
         openTabBtn: $('openTabBtn'),
@@ -514,6 +515,9 @@
         isLargeMode: false,
         autoRun: true,
         strictSandbox: false,
+        renderMode: 'auto',
+        activeEngine: 'blob',
+        renderId: 0,
         editorHidden: false,
         viewport: 'full',
         mobileTab: 'code',
@@ -544,8 +548,33 @@
           if (savedAuto === '0') {
             state.autoRun = false;
           }
+          const savedRenderMode = localStorage.getItem('pane.renderMode');
+          if (savedRenderMode === 'auto' || savedRenderMode === 'inline' || savedRenderMode === 'blob') {
+            state.renderMode = savedRenderMode;
+          }
         } catch (_) {}
         syncAutoRunUI();
+        els.renderModeSelect.value = state.renderMode;
+      }
+
+      // Detect Android WebView / APK asset loaders where blob: iframe URLs get intercepted as external links
+      function isAndroidWebView() {
+        const ua = navigator.userAgent || '';
+        const host = window.location.hostname || '';
+        const proto = window.location.protocol || '';
+        if (proto === 'content:' || host === 'appassets.androidplatform.net') return true;
+        if (/Android/i.test(ua)) {
+          if (/\bwv\b/i.test(ua)) return true;
+          if (/Version\/\d+/i.test(ua) && !/SamsungBrowser|OPR|EdgA|Firefox/i.test(ua)) return true;
+          if (proto === 'file:') return true;
+        }
+        return false;
+      }
+
+      function resolveRenderEngine() {
+        if (state.renderMode === 'inline') return 'inline';
+        if (state.renderMode === 'blob') return 'blob';
+        return isAndroidWebView() ? 'inline' : 'blob';
       }
 
       function clamp(val, min, max) {
@@ -623,32 +652,166 @@
       function teardownIframe() {
         const old = els.iframeHost.querySelector('iframe');
         if (old) {
-          try { old.src = 'about:blank'; } catch (_) {}
+          try { old.contentWindow && old.contentWindow.stop(); } catch (_) {}
+          // Only navigate to about:blank when tearing down Blob URLs; avoids stray WebView navigation hooks
+          if (state.activeEngine === 'blob') {
+            try { old.src = 'about:blank'; } catch (_) {}
+          }
           old.remove();
         }
         revokeCurrentBlobUrl();
       }
 
       function buildSandboxAttr() {
-        const flags = [
-          'allow-scripts',
-          'allow-forms',
-          'allow-modals',
-          'allow-popups',
-          'allow-popups-to-escape-sandbox',
-          'allow-downloads',
-          'allow-pointer-lock',
-          'allow-presentation'
-        ];
-        if (!state.strictSandbox) {
-          flags.push('allow-same-origin');
+      function createPreviewIframe() {
+        const iframe = document.createElement('iframe');
+        iframe.className = 'w-full h-full border-0 bg-white block';
+        iframe.setAttribute('title', state.docTitle || state.fileName || 'HTML preview');
+        iframe.setAttribute('sandbox', buildSandboxAttr());
+        iframe.setAttribute('allow', 'fullscreen; clipboard-read; clipboard-write; autoplay; camera; microphone');
+        return iframe;
+      }
+
+      function finishPreviewLoad(startTime, sizeBytes, doc) {
+        clearTimeout(state.progressTimer);
+        els.loadProgress.classList.add('hidden');
+        setStatus('live');
+        const elapsed = Math.round(performance.now() - startTime);
+        els.loadMetric.textContent = `${formatBytes(sizeBytes)} · ${elapsed}ms`;
+        if (!state.strictSandbox && doc) {
+          try {
+            const liveTitle = doc.title;
+            if (liveTitle && liveTitle.trim()) {
+              els.docTitle.textContent = liveTitle.trim();
+            }
+          } catch (_) {}
         }
-        return flags.join(' ');
+      }
+
+      // Desktop/Chrome path: zero-copy Blob URL navigation
+      function renderBlob(typedBlob, startTime, myRenderId) {
+        state.activeEngine = 'blob';
+        state.blobUrl = URL.createObjectURL(typedBlob);
+
+        const iframe = createPreviewIframe();
+        const activeUrl = state.blobUrl;
+
+        iframe.addEventListener('load', () => {
+          if (myRenderId !== state.renderId || state.blobUrl !== activeUrl) return;
+          let liveDoc = null;
+          if (!state.strictSandbox) {
+            try { liveDoc = iframe.contentDocument; } catch (_) {}
+          }
+          finishPreviewLoad(startTime, typedBlob.size, liveDoc);
+        });
+
+        iframe.src = activeUrl;
+        els.iframeHost.appendChild(iframe);
+      }
+
+      // APK/WebView-safe path: writes straight into the initial empty iframe document with zero blob: URLs
+      async function renderInline(typedBlob, startTime, myRenderId) {
+        state.activeEngine = 'inline';
+        let iframe = createPreviewIframe();
+        els.iframeHost.appendChild(iframe);
+
+        let doc = null;
+        if (!state.strictSandbox) {
+          try {
+            doc = iframe.contentDocument || (iframe.contentWindow && iframe.contentWindow.document);
+          } catch (_) {
+            doc = null;
+          }
+        }
+
+        if (doc) {
+          let opened = false;
+          try {
+            if (typedBlob.size <= INLINE_STREAM_THRESHOLD) {
+              const html = await typedBlob.text();
+              if (myRenderId !== state.renderId) return;
+              doc.open();
+              opened = true;
+              doc.write(html);
+              doc.close();
+            } else {
+              // Stream large files in 1 MB slices with streaming UTF-8 decoding to keep memory flat
+              doc.open();
+              opened = true;
+              const decoder = new TextDecoder('utf-8', { fatal: false });
+              let offset = 0;
+              while (offset < typedBlob.size) {
+                if (myRenderId !== state.renderId) return;
+                const end = Math.min(typedBlob.size, offset + INLINE_CHUNK_BYTES);
+                const buffer = await typedBlob.slice(offset, end).arrayBuffer();
+                if (myRenderId !== state.renderId) return;
+                const isLast = end >= typedBlob.size;
+                const chunk = decoder.decode(buffer, { stream: !isLast });
+                if (chunk) doc.write(chunk);
+                offset = end;
+              }
+              doc.close();
+            }
+
+            // document.write() doesn't always fire iframe's DOM load event inside Android WebView
+            const liveDoc = iframe.contentDocument || doc;
+            if (liveDoc.readyState === 'complete' || liveDoc.readyState === 'interactive') {
+              finishPreviewLoad(startTime, typedBlob.size, liveDoc);
+              if (liveDoc.readyState === 'interactive' && !state.strictSandbox) {
+                try {
+                  iframe.contentWindow.addEventListener('load', () => {
+                    if (myRenderId !== state.renderId) return;
+                    const t = (iframe.contentDocument || liveDoc).title;
+                    if (t && t.trim()) els.docTitle.textContent = t.trim();
+                  }, { once: true });
+                } catch (_) {}
+              }
+            } else {
+              let settled = false;
+              const settle = () => {
+                if (settled || myRenderId !== state.renderId) return;
+                settled = true;
+                finishPreviewLoad(startTime, typedBlob.size, iframe.contentDocument || liveDoc);
+              };
+              liveDoc.addEventListener('DOMContentLoaded', settle, { once: true });
+              try { iframe.contentWindow.addEventListener('load', settle, { once: true }); } catch (_) {}
+              iframe.addEventListener('load', settle, { once: true });
+              setTimeout(settle, 800);
+            }
+            return;
+          } catch (_) {
+            // If write failed mid-stream, replace with a clean iframe before falling back to srcdoc
+            if (myRenderId !== state.renderId) return;
+            if (opened) {
+              iframe.remove();
+              iframe = createPreviewIframe();
+              els.iframeHost.appendChild(iframe);
+            }
+          }
+        }
+
+        // Fallback (e.g. Strict sandbox blocks contentDocument access): use srcdoc instead of blob:
+        try {
+          const html = await typedBlob.text();
+          if (myRenderId !== state.renderId) return;
+          iframe.addEventListener('load', () => {
+            if (myRenderId !== state.renderId) return;
+            finishPreviewLoad(startTime, typedBlob.size, null);
+          }, { once: true });
+          iframe.srcdoc = html;
+        } catch (_) {
+          if (myRenderId !== state.renderId) return;
+          clearTimeout(state.progressTimer);
+          els.loadProgress.classList.add('hidden');
+          setStatus('idle');
+          showToast('Could not render HTML in this WebView');
+        }
       }
 
       function renderPreview() {
         clearTimeout(state.debounceTimer);
         clearTimeout(state.progressTimer);
+        const myRenderId = ++state.renderId;
 
         if (!state.blob || state.blob.size === 0) {
           teardownIframe();
@@ -676,63 +839,10 @@
           ? state.blob
           : state.blob.slice(0, state.blob.size, 'text/html');
 
-        state.blobUrl = URL.createObjectURL(typedBlob);
-
-        const iframe = document.createElement('iframe');
-        iframe.className = 'w-full h-full border-0 bg-white block';
-        iframe.setAttribute('title', state.docTitle || state.fileName || 'HTML preview');
-        iframe.setAttribute('sandbox', buildSandboxAttr());
-        iframe.setAttribute('allow', 'fullscreen; clipboard-read; clipboard-write; autoplay; camera; microphone');
-
-        const activeUrl = state.blobUrl;
-        iframe.addEventListener('load', () => {
-          if (state.blobUrl !== activeUrl) return;
-          clearTimeout(state.progressTimer);
-          els.loadProgress.classList.add('hidden');
-          setStatus('live');
-          const elapsed = Math.round(performance.now() - startTime);
-          els.loadMetric.textContent = `${formatBytes(typedBlob.size)} · ${elapsed}ms`;
-          // If same-origin is allowed, prefer live document.title updated by JS
-          if (!state.strictSandbox) {
-            try {
-              const liveTitle = iframe.contentDocument && iframe.contentDocument.title;
-              if (liveTitle && liveTitle.trim()) {
-                els.docTitle.textContent = liveTitle.trim();
-              }
-            } catch (_) {}
-          }
-        });
-
-        iframe.src = activeUrl;
-        els.iframeHost.appendChild(iframe);
-      }
-
-      async function ingestFile(file) {
-        if (!file) return;
-        state.fileName = file.name || 'imported.html';
-        state.blob = file.type === 'text/html' ? file : file.slice(0, file.size, 'text/html');
-
-        const sniffed = await sniffTitle(state.blob);
-        state.docTitle = sniffed || state.fileName;
-        els.docTitle.textContent = state.docTitle;
-
-        if (file.size > EDITOR_TEXT_LIMIT) {
-          // Clear any old DOM text buffer so memory drops immediately
-          els.codeInput.value = '';
-          setLargeMode(true);
-          renderPreview();
-          showToast(`Streamed ${formatBytes(file.size)} directly to preview`);
+        if (resolveRenderEngine() === 'inline') {
+          renderInline(typedBlob, startTime, myRenderId);
         } else {
-          const text = await file.text();
-          els.codeInput.value = text;
-          setLargeMode(false);
-          renderPreview();
-          showToast(`Loaded ${state.fileName}`);
-        }
-
-        // On mobile, switch straight to Preview after importing a file
-        if (window.innerWidth < 768) {
-          setMobileTab('preview');
+          renderBlob(typedBlob, startTime, myRenderId);
         }
       }
 
@@ -1321,8 +1431,12 @@
       });
 
       els.openTabBtn.addEventListener('click', () => {
-        if (!state.blobUrl) {
+        if (!state.blob) {
           showToast('Load an HTML file first');
+          return;
+        }
+        if (!state.blobUrl) {
+          showToast('New tab is unavailable in Inline/APK mode — use Fullscreen');
           return;
         }
         const win = window.open(state.blobUrl, '_blank');
@@ -1363,6 +1477,14 @@
         state.strictSandbox = e.target.checked;
         if (state.blob) renderPreview();
         showToast(state.strictSandbox ? 'Strict sandbox enabled' : 'Standard browser mode enabled');
+      });
+
+      els.renderModeSelect.addEventListener('change', (e) => {
+        state.renderMode = e.target.value;
+        try { localStorage.setItem('pane.renderMode', state.renderMode); } catch (_) {}
+        if (state.blob) renderPreview();
+        const label = e.target.options[e.target.selectedIndex].text;
+        showToast(`Engine: ${label}`);
       });
 
       document.querySelectorAll('.vp-btn').forEach((btn) => {
